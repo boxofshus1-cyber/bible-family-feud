@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bible Family Feud (KJV)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+h1 { color: gold; }
+.question { font-size: 22px; margin: 15px; }
+.answer {
+  background: #333;
+  border: 2px solid gold;
+  padding: 12px;
+  margin: 8px auto;
+  max-width: 420px;
+  cursor: pointer;
+}
+.revealed { background: darkgreen; }
+.scores, .strikes {
+  display: flex;
+  justify-content: space-around;
+  margin: 10px;
+}
+button {
+  padding: 10px;
+  font-size: 16px;
+  margin: 5px;
+}
+.strike {
+  font-size: 30px;
+  color: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📖 Bible Family Feud (KJV)</h1>
+
+<div class="scores">
+  <div>Team A: <span id="scoreA">0</span></div>
+  <div>Team B: <span id="scoreB">0</span></div>
+</div>
+
+<div class="strikes">
+  <div>Strikes: <span id="strikes">0</span> ❌</div>
+</div>
+
+<div class="question" id="question"></div>
+<div id="answers"></div>
+
+<button onclick="addStrike()">Add Strike ❌</button>
+<button onclick="nextRound()">Next Round</button>
+<button onclick="fastMoney()">⚡ Fast Money</button>
+
+<script>
+let rounds = [
+  {
+    q: "Name a fruit of the Spirit (Galatians 5:22–23, KJV).",
+    a: [
+      ["Love", 30],
+      ["Joy", 25],
+      ["Peace", 20],
+      ["Longsuffering", 15],
+      ["Gentleness", 10]
+    ]
+  },
+  {
+    q: "Name a miracle Jesus performed (KJV).",
+    a: [
+      ["Healing the sick", 35],
+      ["Feeding the 5,000", 25],
+      ["Raising the dead", 20],
+      ["Walking on water", 15],
+      ["Casting out devils", 5]
+    ]
+  }
+];
+
+let round = 0;
+let scoreA = 0;
+let scoreB = 0;
+let strikes = 0;
+
+function loadRound() {
+  strikes = 0;
+  document.getElementById("strikes").innerText = strikes;
+  document.getElementById("question").innerText = rounds[round].q;
+  let answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  rounds[round].a.forEach(item => {
+    let div = document.createElement("div");
+    div.className = "answer";
+    div.innerText = "__________";
+    div.onclick = () => {
+      div.classList.add("revealed");
+      div.innerText = item[0] + " – " + item[1];
+      let team = prompt("Team A or B?");
+      if (team === "A") scoreA += item[1];
+      if (team === "B") scoreB += item[1];
+      document.getElementById("scoreA").innerText = scoreA;
+      document.getElementById("scoreB").innerText = scoreB;
+    };
+    answersDiv.appendChild(div);
+  });
+}
+
+function addStrike() {
+  strikes++;
+  document.getElementById("strikes").innerText = strikes;
+  if (strikes >= 3) alert("❌❌❌ Three Strikes!");
+}
+
+function nextRound() {
+  round++;
+  if (round < rounds.length) loadRound();
+  else alert("Regular rounds complete! Try Fast Money!");
+}
+
+function fastMoney() {
+  let total = 0;
+  alert("⚡ FAST MONEY ROUND!\nAnswer quickly!");
+  for (let i = 1; i <= 5; i++) {
+    let points = parseInt(prompt("Fast Money Question " + i + " points?")) || 0;
+    total += points;
+  }
+  alert("Fast Money Total: " + total);
+}
+
+loadRound();
+</script>
+
+</body>
+</html>
